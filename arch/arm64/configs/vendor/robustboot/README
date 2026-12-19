@@ -1,0 +1,14 @@
+RobustBoot kernel configuration for the Xiaomi Mi8937 family (santoni, ugg, ...)
+
+robustboot-mi8937.config is the complete .config of the kernel shipped in RobustBoot images (exact build input).
+It is made from vendor/msm8937-perf_defconfig plus these fragments, applied in order:
+  vendor/common.config vendor/feature/compat-vdso.config vendor/feature/erofs.config
+  vendor/feature/exfat.config vendor/feature/ntfs.config vendor/msm8937-legacy.config
+  vendor/xiaomi/msm8937/common.config vendor/xiaomi/msm8937/mi8937.config vendor/feature/no-camera-stack.config
+  robustboot-common.config robustboot-mi8937-family.config   (this folder)
+Toolchain: LLVM=1 (clang 19), target Image.gz-dtb. Companion repositories (device trees, techpacks, wlan) are
+used at the revisions listed by RobustBoot's families/xiaomi/mi8937/kernel/companions.list.
+
+To rebuild the same kernel:
+  cp arch/arm64/configs/vendor/robustboot/robustboot-mi8937.config out/.config
+  make O=out ARCH=arm64 LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- olddefconfig Image.gz-dtb
