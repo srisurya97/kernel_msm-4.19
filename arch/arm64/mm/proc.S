@@ -86,7 +86,7 @@ ENTRY(cpu_reset)
 	ret	x0
 ENDPROC(cpu_reset)
 
-ENTRY(cpu_soft_restart)
+ENTRY(cpu_soft_restart_legacy)
 	/* Save address of cpu_reset() and reset address */
 	mov	x19, x0
 	mov	x20, x1
@@ -99,7 +99,7 @@ ENTRY(cpu_soft_restart)
 
 	mov	x0, x20
 	ret	x19
-ENDPROC(cpu_soft_restart)
+ENDPROC(cpu_soft_restart_legacy)
 
 /*
  *	cpu_do_idle()
