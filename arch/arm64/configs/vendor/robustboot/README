@@ -9,6 +9,9 @@ It is made from vendor/msm8937-perf_defconfig plus these fragments, applied in o
 Toolchain: LLVM=1 (clang 19), target Image.gz-dtb. Companion repositories (device trees, techpacks, wlan) are
 used at the revisions listed by RobustBoot's families/xiaomi/mi8937/kernel/companions.list.
 
+patches/ holds RobustBoot's own changes (the first is a commit of this branch already); apply the others first, those in
+module-xiaomi-msm8937/ to the companion repository of that name. Used by RobustBoot v0.7.1-linux-4.19.
+
 To rebuild the same kernel:
   cp arch/arm64/configs/vendor/robustboot/robustboot-mi8937.config out/.config
   make O=out ARCH=arm64 LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- olddefconfig Image.gz-dtb
